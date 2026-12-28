@@ -1,0 +1,15 @@
+{
+  "name": "sktime",
+  "description": "Agent skills for sktime, the unified framework for machine learning with time series.",
+  "owner": {
+    "name": "sktime",
+    "url": "https://github.com/sktime"
+  },
+  "plugins": [
+    {
+      "name": "sktime",
+      "source": "./",
+      "description": "Forecasting, classification, regression, clustering, detection and benchmarking with sktime."
+    }
+  ]
+}
