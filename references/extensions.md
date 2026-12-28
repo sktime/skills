@@ -2,9 +2,9 @@
 
 sktime's third interface, after the model zoo and composition, is a fill-in template per learning task. Use one when the zoo has no estimator for a domain rule: a forecasting strategy that encodes a known schedule, a threshold detector for a lab instrument, a custom metric, a distance, or a splitter.
 
-Templates are not installed as importable classes. Copy the file, rename the class, and fill in the `todo` comments. They live in the sktime repository at `extension_templates/` for the 1.2.0 tag:
+Templates are not installed as importable classes. Copy the file, rename the class, and fill in the `todo` comments. They live in the sktime repository at `extension_templates/` for the 1.3.0 tag:
 
-https://github.com/sktime/sktime/tree/v1.2.0/extension_templates
+https://github.com/sktime/sktime/tree/v1.3.0/extension_templates
 
 The developer walkthrough is https://www.sktime.net/en/stable/developer_guide/add_estimators.html
 
@@ -25,7 +25,7 @@ The developer walkthrough is https://www.sktime.net/en/stable/developer_guide/ad
 | Detection metric | `metric_detection.py` |
 | Splitter, aligner, parameter estimator, catalogue | `split.py`, `alignment.py`, `param_est.py`, `catalogue.py` |
 
-The 1.2.0 tree has no `regression.py`. A series-to-scalar regressor implements `sktime.regression.base.BaseRegressor`. Follow the same steps as `classification.py`: inner data type, `_fit`, `_predict`, tags, and `get_test_params`.
+The 1.3.0 tree has no `regression.py`. A series-to-scalar regressor implements `sktime.regression.base.BaseRegressor`. Follow the same steps as `classification.py`: inner data type, `_fit`, `_predict`, tags, and `get_test_params`.
 
 ## Fill-in rules
 

@@ -2,7 +2,7 @@
 
 A benchmark is the cross product of two registries: estimators and tasks. Each pair is one experiment. Estimators are what you compare. A task is the protocol they all share.
 
-This reference targets sktime 1.2.0.
+This reference targets sktime 1.3.0.
 
 ## What a task is
 
@@ -18,7 +18,7 @@ A task is one dataset scored one way. It has three required parts:
 
 Forecasting tasks also carry:
 
-- `strategy`: `"refit"` (default), `"update"`, or `"no-update_params"`. `"refit"` fits again on every training window. The other two ingest the new window through `update`.
+- `strategy`: `"refit"` (default), `"update"`, or `"no-update_params"`. `"refit"` fits again on every training window. The other two ingest the new window through `update`, so use them only for forecasters with `capability:update` true.
 - `error_score`: `"raise"`, or a number stored when a fit fails.
 - `cv_global` and `cv_global_temporal`: only for benchmarking forecasters that support global forecasting.
 

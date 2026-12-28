@@ -1,6 +1,6 @@
 # Distances
 
-sktime exposes time-series distances as pairwise transformers in `sktime.dists_kernels`. A distance matrix is the output of `fit(X).transform(X)`, not a free function return, for the estimator interface. This reference targets sktime 1.2.0.
+sktime exposes time-series distances as pairwise transformers in `sktime.dists_kernels`. A distance matrix is the output of `fit(X).transform(X)`, not a free function return, for the estimator interface. This reference targets sktime 1.3.0.
 
 ## Euclidean panel distance
 

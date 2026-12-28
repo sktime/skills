@@ -1,6 +1,6 @@
 # Datasets, splits, metrics, and benchmarks
 
-Evaluation in sktime is a temporal backtest. This reference targets sktime 1.2.0. The benchmark runner itself is documented in `references/benchmarking.md`.
+Evaluation in sktime is a temporal backtest. This reference targets sktime 1.3.0. The benchmark runner itself is documented in `references/benchmarking.md`.
 
 ## Loaders
 
@@ -57,7 +57,7 @@ scores = evaluate(
 
 With `NaiveForecaster(strategy="last", sp=12)`, `ExpandingWindowSplitter(fh=[1, 2, 3], initial_window=36, step_length=12)`, and `load_airline()`, the result has one row per origin. Columns include `test_MeanAbsoluteError`, `test_MeanAbsolutePercentageError`, `fit_time`, `pred_time`, `len_train_window`, and `cutoff`.
 
-`strategy="refit"` (the default) refits on every training window. `"update"` and `"no-update_params"` pass new data through `update` instead. Use `"refit"` unless you mean to test an online update.
+`strategy="refit"` (the default) refits on every training window. `"update"` and `"no-update_params"` pass new data through `update` instead. Use `"refit"` unless you mean to test an online update, and use the other two only when the forecaster has `capability:update` true.
 
 `MeanAbsoluteError` is in the units of `y`. Lower is better. Call it as `metric(y_true, y_pred)`.
 

@@ -1,6 +1,6 @@
 # Anomaly detection and change points
 
-sktime detectors live in `sktime.detection`. The public `fit_predict` returns a sparse point table. Dense per-time-point output is a separate call. This reference targets sktime 1.2.0.
+sktime detectors live in `sktime.detection`. The public `fit_predict` returns a sparse point table. Dense per-time-point output is a separate call. This reference targets sktime 1.3.0.
 
 ## HampelDetector
 

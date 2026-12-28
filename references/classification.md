@@ -1,6 +1,6 @@
 # Time series classification
 
-Classifiers label an entire series. They do not forecast the next time point. This reference targets sktime 1.2.0.
+Classifiers label an entire series. They do not forecast the next time point. This reference targets sktime 1.3.0.
 
 ## Panel layout
 

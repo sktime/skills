@@ -1,6 +1,6 @@
 # Time series clustering
 
-Clustering groups series. It does not use a forecast horizon. This reference targets sktime 1.2.0. Call `deps("TimeSeriesKMeans()")` and install the returned requirements before `fit`.
+Clustering groups series. It does not use a forecast horizon. This reference targets sktime 1.3.0. Call `deps("TimeSeriesKMeans()")` and install the returned requirements before `fit`.
 
 ## TimeSeriesKMeans
 

@@ -1,6 +1,6 @@
 # Composition, reconciliation, and the registry
 
-sktime builds estimators by arithmetic and by explicit pipeline classes. This reference targets sktime 1.2.0.
+sktime builds estimators by arithmetic and by explicit pipeline classes. This reference targets sktime 1.3.0.
 
 ## Forecaster pipelines
 

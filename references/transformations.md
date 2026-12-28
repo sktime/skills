@@ -1,6 +1,6 @@
 # Transformations
 
-Transformers change a series and, when they support it, invert the change. Fit them on the training window. This reference targets sktime 1.2.0. Call `deps` on the transformer constructor and install the returned requirements.
+Transformers change a series and, when they support it, invert the change. Fit them on the training window. This reference targets sktime 1.3.0. Call `deps` on the transformer constructor and install the returned requirements.
 
 ## Deseasonalize and detrend
 
@@ -60,4 +60,4 @@ Fit the imputer on the training window when the filled values are inputs to a mo
 
 ## Feature extraction
 
-`Catch22`, `TSFresh`, and `SummaryTransformer` turn a panel into a tabular feature matrix that a scikit-learn model can use. Call `deps` on the constructor and install the returned requirements before `fit`. Prefer a pipeline (`features * sklearn_estimator` via `sktime.pipeline.make_pipeline`) so the feature fit stays inside the training fold.
+`Catch22`, `TSFreshFeatureExtractor`, and `SummaryTransformer` turn a panel into a tabular feature matrix that a scikit-learn model can use. Call `deps` on the constructor and install the returned requirements before `fit`. Prefer a pipeline (`features * sklearn_estimator` via `sktime.pipeline.make_pipeline`) so the feature fit stays inside the training fold.

@@ -3,11 +3,11 @@ name: sktime
 description: Time series learning tasks with sktime, the vendor-neutral framework with scikit-learn style flexibility in composition and with the largest model zoo including the latest foundation models. Use for forecasting, classification, regression, clustering, anomaly or change-point detection, and fair and reproducible benchmarking across statistical, deep-learning, and foundation-model estimators.
 license: BSD-3-Clause license
 allowed-tools: Read Write Edit Bash
-compatibility: Requires Python 3.11+ and sktime 1.2.0. Soft dependencies differ by estimator; pass the constructor spec to sktime.registry.deps and install the returned requirements before fitting. Network is needed for installation and for datasets that are not bundled.
+compatibility: Requires Python 3.11+ and sktime 1.3.0. Soft dependencies differ by estimator; pass the constructor spec to sktime.registry.deps and install the returned requirements before fitting. Network is needed for installation and for datasets that are not bundled.
 metadata:
-  version: "1.0"
-  last-reviewed: "2026-11-06"
-  upstream-version: "1.2.0"
+  version: "1.1"
+  last-reviewed: "2026-12-28"
+  upstream-version: "1.3.0"
   skill-author: jgyasu
 ---
 
@@ -35,10 +35,10 @@ Use this skill when:
 
 ## Installation
 
-Targets **sktime 1.2.0** and requires **Python 3.11+**.
+Targets **sktime 1.3.0** and requires **Python 3.11+**.
 
 ```bash
-pip install "sktime==1.2.0"
+pip install "sktime==1.3.0"
 ```
 
 Core dependencies are installed with sktime. Soft dependencies differ by estimator. Pass the constructor you intend to fit to `sktime.registry.deps`, and install every requirement it returns before calling `fit`. An empty list means the core install is enough.
@@ -73,7 +73,17 @@ interval_forecasters = all_estimators(
 )
 ```
 
-`filter_tags` keeps estimators whose tags match every key. Common capability filters are `capability:pred_int`, `capability:exogenous`, and `capability:missing_values`.
+`filter_tags` keeps estimators whose tags match every key. Common capability filters are `capability:pred_int`, `capability:exogenous`, `capability:missing_values`, and `capability:update`.
+
+The `category` tag records the fitting principle. Its value is a list, and a string filter keeps estimators whose list contains it. Values include `"statistical"`, `"naive"`, `"machine_learning"`, `"deep_learning"`, `"foundation_model"`, `"reduction"`, `"composition"`, `"adapter"`, `"tuning"`, and `"agentic"`.
+
+```python
+foundation_models = all_estimators(
+    "forecaster",
+    as_dataframe=True,
+    filter_tags={"category": "foundation_model"},
+)
+```
 
 ## Data loaders
 
@@ -120,13 +130,14 @@ fh = ForecastingHorizon([1, 2, 3], is_relative=True)
 
 forecaster.fit(y_train, X=X_train, fh=fh)
 y_pred = forecaster.predict()
-forecaster.update(y_new)
+forecaster.update(y_new)  # only when capability:update is true
 ```
 
 - A relative step `1` is the first time point after the cutoff. An absolute horizon is a list of timestamps, usually `y_test.index`.
 - `fit(..., fh=fh)` stores the horizon. `predict()` with no arguments reuses it. `predict(fh)` returns one value per step.
 - Pass `X` only when `capability:exogenous` is true. Those rows must cover the forecast timestamps and be known when the forecast is issued.
 - `predict_interval` and `predict_quantiles` are available when `capability:pred_int` is true.
+- Call `update` only when `capability:update` is true. Since sktime 1.3.0, forecasters no longer provide a refitting `update` by default, and those without the capability may raise or skip the new data. To refit on all data seen so far, wrap the forecaster in `UpdateRefitsEvery` from `sktime.forecasting.stream`.
 
 Families behind that contract are statistical forecasters, reductions of a tabular regressor, deep learning, and foundation models. Record the checkpoint name when the estimator is a foundation model.
 
@@ -205,7 +216,7 @@ Add one task per dataset. A single series cannot support a Friedman test across 
 
 See `references/extensions.md`.
 
-Copy the template from the [sktime `extension_templates` directory](https://github.com/sktime/sktime/tree/v1.2.0/extension_templates) that matches the learning task. `forecasting_simple.py` and `forecasting.py` are the fill-ins for a domain forecasting strategy. `detection.py` is the fill-in for a rule-based anomaly, change-point, or segment detector. Work through the `todo` comments, set the tags, and check the class with `sktime.utils.estimator_checks.check_estimator`. The template is not an importable estimator.
+Copy the template from the [sktime `extension_templates` directory](https://github.com/sktime/sktime/tree/v1.3.0/extension_templates) that matches the learning task. `forecasting_simple.py` and `forecasting.py` are the fill-ins for a domain forecasting strategy. `detection.py` is the fill-in for a rule-based anomaly, change-point, or segment detector. Work through the `todo` comments, set the tags, and check the class with `sktime.utils.estimator_checks.check_estimator`. The template is not an importable estimator.
 
 ## Best practices
 
@@ -237,7 +248,7 @@ Copy the template from the [sktime `extension_templates` directory](https://gith
 - Documentation: https://www.sktime.net/
 - API reference: https://www.sktime.net/docs/api-reference/
 - Estimator search: https://www.sktime.net/models/
-- Extension templates: https://github.com/sktime/sktime/tree/v1.2.0/extension_templates
+- Extension templates: https://github.com/sktime/sktime/tree/v1.3.0/extension_templates
 - Adding an estimator: https://www.sktime.net/docs/developer-guide/add-estimators/
 - Adding a dataset: https://www.sktime.net/docs/developer-guide/add-dataset/
 - GitHub: https://github.com/sktime/sktime

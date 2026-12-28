@@ -1,6 +1,6 @@
 # Forecasting
 
-sktime forecasters predict at a `ForecastingHorizon` relative to a cutoff. This reference targets sktime 1.2.0. Statistical, deep-learning, and foundation-model forecasters share the interface. Call `deps` on the constructor spec and install the returned requirements before `fit`.
+sktime forecasters predict at a `ForecastingHorizon` relative to a cutoff. This reference targets sktime 1.3.0. Statistical, deep-learning, and foundation-model forecasters share the interface. Call `deps` on the constructor spec and install the returned requirements before `fit`.
 
 ## Horizon and cutoff
 
@@ -79,4 +79,4 @@ Recursive forecasts of the target use only past `y` plus exogenous rows at the t
 
 `ChronosForecaster`, `MOIRAIForecaster`, `TimesFMForecaster`, `TiRexForecaster`, and the other checkpoint forecasters in `sktime.forecasting` use the same `fh` contract. Call `deps("ChronosForecaster()")` and install the returned requirements. Record the checkpoint name. Score them in `ForecastingBenchmark` next to a seasonal-naive baseline. A zero-shot model still needs that temporal comparison.
 
-Sources: [forecasting API](https://www.sktime.net/docs/api-reference/forecasting/), sktime 1.2.0 `NaiveForecaster`, `StatsModelsARIMA`, `AutoETS`, and `make_reduction` docstrings.
+Sources: [forecasting API](https://www.sktime.net/docs/api-reference/forecasting/), sktime 1.3.0 `NaiveForecaster`, `StatsModelsARIMA`, `AutoETS`, and `make_reduction` docstrings.
